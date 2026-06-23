@@ -1,0 +1,75 @@
+{
+  "annotations": null,
+  "description": null,
+  "folder": null,
+  "script": null,
+  "scriptLines": [
+    "source(output(",
+    "          claim_id as string,",
+    "          claim_date as string,",
+    "          provider_id as string,",
+    "          provider_name as string,",
+    "          drug_name as string,",
+    "          ndc_code as string,",
+    "          quantity as string,",
+    "          days_supply as string,",
+    "          billed_amount as string,",
+    "          allowed_amount as string,",
+    "          paid_amount as string,",
+    "          member_id as string,",
+    "          member_state as string,",
+    "          claim_status as string",
+    "     ),",
+    "     allowSchemaDrift: true,",
+    "     validateSchema: false,",
+    "     ignoreNoFilesFound: false) ~> bronzeClaims",
+    "bronzeClaims derive(paid_amount = toDecimal(paid_amount, 12, 2)) ~> castAndStandardize",
+    "castAndStandardize sink(allowSchemaDrift: true,",
+    "     validateSchema: false,",
+    "     format: 'parquet',",
+    "     umask: 0022,",
+    "     preCommands: [],",
+    "     postCommands: [],",
+    "     skipDuplicateMapInputs: true,",
+    "     skipDuplicateMapOutputs: true) ~> silverClaims"
+  ],
+  "sinks": [
+    {
+      "dataset": {
+        "parameters": null,
+        "referenceName": "ds_silver_claims",
+        "type": "DatasetReference"
+      },
+      "description": null,
+      "flowlet": null,
+      "linkedService": null,
+      "name": "silverClaims",
+      "rejectedDataLinkedService": null,
+      "schemaLinkedService": null
+    }
+  ],
+  "sources": [
+    {
+      "dataset": {
+        "parameters": null,
+        "referenceName": "ds_bronze_claims",
+        "type": "DatasetReference"
+      },
+      "description": null,
+      "flowlet": null,
+      "linkedService": null,
+      "name": "bronzeClaims",
+      "schemaLinkedService": null
+    }
+  ],
+  "transformations": [
+    {
+      "dataset": null,
+      "description": null,
+      "flowlet": null,
+      "linkedService": null,
+      "name": "castAndStandardize"
+    }
+  ],
+  "type": "MappingDataFlow"
+}

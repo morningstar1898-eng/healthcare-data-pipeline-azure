@@ -1,0 +1,88 @@
+{
+  "additionalProperties": null,
+  "annotations": [],
+  "columnDelimiter": ",",
+  "compressionCodec": null,
+  "compressionLevel": null,
+  "description": null,
+  "encodingName": null,
+  "escapeChar": "\\",
+  "firstRowAsHeader": true,
+  "folder": null,
+  "linkedServiceName": {
+    "parameters": null,
+    "referenceName": "ls_datalake",
+    "type": "LinkedServiceReference"
+  },
+  "location": {
+    "additionalProperties": null,
+    "fileName": "claims.csv",
+    "fileSystem": "bronze",
+    "folderPath": null,
+    "type": "AzureBlobFSLocation"
+  },
+  "nullValue": null,
+  "parameters": null,
+  "quoteChar": "\"",
+  "rowDelimiter": null,
+  "schema": [
+    {
+      "name": "claim_id",
+      "type": "String"
+    },
+    {
+      "name": "claim_date",
+      "type": "String"
+    },
+    {
+      "name": "provider_id",
+      "type": "String"
+    },
+    {
+      "name": "provider_name",
+      "type": "String"
+    },
+    {
+      "name": "drug_name",
+      "type": "String"
+    },
+    {
+      "name": "ndc_code",
+      "type": "String"
+    },
+    {
+      "name": "quantity",
+      "type": "String"
+    },
+    {
+      "name": "days_supply",
+      "type": "String"
+    },
+    {
+      "name": "billed_amount",
+      "type": "String"
+    },
+    {
+      "name": "allowed_amount",
+      "type": "String"
+    },
+    {
+      "name": "paid_amount",
+      "type": "String"
+    },
+    {
+      "name": "member_id",
+      "type": "String"
+    },
+    {
+      "name": "member_state",
+      "type": "String"
+    },
+    {
+      "name": "claim_status",
+      "type": "String"
+    }
+  ],
+  "structure": null,
+  "type": "DelimitedText"
+}

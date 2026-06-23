@@ -1,0 +1,80 @@
+{
+  "activities": [
+    {
+      "additionalProperties": null,
+      "compute": {
+        "computeType": "General",
+        "coreCount": 8
+      },
+      "continuationSettings": null,
+      "continueOnError": null,
+      "dataFlow": null,
+      "dependsOn": [],
+      "description": null,
+      "integrationRuntime": null,
+      "linkedServiceName": null,
+      "name": "Bronze_to_Silver",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "runConcurrently": null,
+      "sourceStagingConcurrency": null,
+      "staging": {
+        "folderPath": null,
+        "linkedService": null
+      },
+      "state": null,
+      "traceLevel": "Fine",
+      "type": "ExecuteDataFlow",
+      "userProperties": []
+    },
+    {
+      "additionalProperties": null,
+      "compute": {
+        "computeType": "General",
+        "coreCount": 8
+      },
+      "continuationSettings": null,
+      "continueOnError": null,
+      "dataFlow": null,
+      "dependsOn": [
+        {
+          "activity": "Bronze_to_Silver",
+          "additionalProperties": null,
+          "dependencyConditions": [
+            "Succeeded"
+          ]
+        }
+      ],
+      "description": null,
+      "integrationRuntime": null,
+      "linkedServiceName": null,
+      "name": "Silver_to_Gold",
+      "onInactiveMarkAs": null,
+      "policy": {
+        "additionalProperties": null,
+        "retry": 0,
+        "retryIntervalInSeconds": 30,
+        "secureInput": false,
+        "secureOutput": false,
+        "timeout": "0.12:00:00"
+      },
+      "runConcurrently": null,
+      "sourceStagingConcurrency": null,
+      "staging": {
+        "folderPath": null,
+        "linkedService": null
+      },
+      "state": null,
+      "traceLevel": "Fine",
+      "type": "ExecuteDataFlow",
+      "userProperties": []
+    }
+  ]
+}

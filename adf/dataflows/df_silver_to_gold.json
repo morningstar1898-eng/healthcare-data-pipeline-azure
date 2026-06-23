@@ -1,0 +1,78 @@
+{
+  "annotations": null,
+  "description": null,
+  "folder": null,
+  "script": null,
+  "scriptLines": [
+    "source(output(",
+    "          claim_id as string,",
+    "          claim_date as string,",
+    "          provider_id as string,",
+    "          provider_name as string,",
+    "          drug_name as string,",
+    "          ndc_code as string,",
+    "          quantity as string,",
+    "          days_supply as string,",
+    "          billed_amount as string,",
+    "          allowed_amount as string,",
+    "          paid_amount as decimal(12,2),",
+    "          member_id as string,",
+    "          member_state as string,",
+    "          claim_status as string",
+    "     ),",
+    "     allowSchemaDrift: true,",
+    "     validateSchema: false,",
+    "     ignoreNoFilesFound: false,",
+    "     format: 'parquet') ~> silverData",
+    "silverData aggregate(groupBy(provider_id),",
+    "     claim_count = count(claim_id),",
+    "          total_paid = sum(paid_amount)) ~> byProvider",
+    "byProvider sink(allowSchemaDrift: true,",
+    "     validateSchema: false,",
+    "     format: 'parquet',",
+    "     umask: 0022,",
+    "     preCommands: [],",
+    "     postCommands: [],",
+    "     skipDuplicateMapInputs: true,",
+    "     skipDuplicateMapOutputs: true) ~> goldClaimsByProvider"
+  ],
+  "sinks": [
+    {
+      "dataset": {
+        "parameters": null,
+        "referenceName": "ds_gold_claims",
+        "type": "DatasetReference"
+      },
+      "description": null,
+      "flowlet": null,
+      "linkedService": null,
+      "name": "goldClaimsByProvider",
+      "rejectedDataLinkedService": null,
+      "schemaLinkedService": null
+    }
+  ],
+  "sources": [
+    {
+      "dataset": {
+        "parameters": null,
+        "referenceName": "ds_silver_claims",
+        "type": "DatasetReference"
+      },
+      "description": null,
+      "flowlet": null,
+      "linkedService": null,
+      "name": "silverData",
+      "schemaLinkedService": null
+    }
+  ],
+  "transformations": [
+    {
+      "dataset": null,
+      "description": null,
+      "flowlet": null,
+      "linkedService": null,
+      "name": "byProvider"
+    }
+  ],
+  "type": "MappingDataFlow"
+}

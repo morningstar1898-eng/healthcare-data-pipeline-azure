@@ -1,0 +1,23 @@
+{
+  "additionalProperties": null,
+  "annotations": [],
+  "compressionCodec": "snappy",
+  "description": null,
+  "folder": null,
+  "linkedServiceName": {
+    "parameters": null,
+    "referenceName": "ls_datalake",
+    "type": "LinkedServiceReference"
+  },
+  "location": {
+    "additionalProperties": null,
+    "fileName": null,
+    "fileSystem": "gold",
+    "folderPath": "claims_by_provider",
+    "type": "AzureBlobFSLocation"
+  },
+  "parameters": null,
+  "schema": [],
+  "structure": null,
+  "type": "Parquet"
+}
