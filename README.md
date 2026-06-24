@@ -6,6 +6,12 @@
 
 ---
 
+## Overview
+
+This pipeline turns raw, inconsistent healthcare claims into trustworthy, decision-ready data — automatically and on a schedule. Incoming claims are captured exactly as received, standardized into a clean and reliable layer, and rolled up into provider-level summaries that finance, operations, and analytics teams can act on. Because everything runs on managed, serverless Azure infrastructure, it delivers fresh data with no servers to maintain and no clusters to babysit — keeping costs low while every step stays monitored, auditable, and reproducible. The result is a dependable foundation for reporting, KPIs, and dashboards that the business can trust.
+
+---
+
 ## Business Problem
 
 Healthcare payers and providers continuously receive raw claims data — flat files and feeds that are untyped, inconsistent, and not query-ready. Teams need a pipeline that lands the raw data safely, transforms it into a clean and trustworthy layer, and produces business-facing aggregates for analytics and BI — reliably, on a schedule, and without standing up and babysitting infrastructure. This project builds exactly that on Azure: a layered Data Lake plus a managed orchestration engine that turns raw claims into curated marts.
